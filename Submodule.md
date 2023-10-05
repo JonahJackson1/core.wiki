@@ -4,25 +4,15 @@
 
 In the submodule repository, a structured branching model ensures organized development, testing, and deployment of code. Here's a breakdown of the core branches and their roles:
 
-#### `main` (Production Branch)
-
-The `main` branch represents the production-ready state of the submodule. It mirrors what's currently deployed or ready for deployment. All code in this branch should be stable, tested, and reliable. Changes are introduced to this branch through merges from the `staging` branch. Whenever such merges occur, it might trigger rebuilds to ensure the master repository incorporates the latest stable changes.
-
-#### `staging` (Integration Branch)
-
-Serving as the primary integration branch, `staging` is where features and fixes from the `development` branch are combined and tested cohesively. Before merging into `staging`, a code review ensures that the integrated features and fixes meet the required standards. The `staging` branch acts as a buffer before changes are moved to the `main` branch, ensuring that only well-tested and integrated code reaches production. If any bugs are discovered at this stage, they are addressed in the `bugFix` branch before being reintegrated.
-
-#### `development` (Development Integration Branch)
-
-The `development` branch is a dynamic and active branch where all the development efforts converge. Features, represented by branches like `feature1`, `feature2`, and `feature3`, are developed independently. Once a feature is complete, a pull request is marked, signaling that it's ready for code review. After the review, and once any feedback is addressed, the feature is merged into the `development` branch. This ensures that features and fixes are integrated and initial tests are passed before moving to the integration testing phase in `staging`.
-
-#### Feature Branches (`feature1`, `feature2`, `feature3`, etc.)
-
-These branches are dedicated to the development of specific features or enhancements. They allow developers to work on new functionalities without affecting the main or development branches. As developers work on these branches, they can periodically open draft pull requests, allowing for early feedback and reviews. Once a feature is fully developed, tested, and reviewed, it's merged into the `development` branch.
-
-#### `bugFix` (Bug Fixes Branch)
-
-In the event of a bug or issue, the `bugFix` branch is created to address and resolve it. This ensures that bug fixes are handled separately from feature development. After resolving the bug, a code review ensures the quality of the fix. Once reviewed, changes from this branch are merged back into the `development` branch.
+<!-- prettier-ignore-start -->
+| Branch Name | Purpose | Description |
+|--------------|---------------|--------------|
+| `main`| Production| This branch represents the production-ready state of the submodule. It mirrors what's currently deployed or ready for deployment. All code in this branch should be stable, tested, and reliable. Changes are introduced to this branch through merges from the `staging` branch. Whenever such merges occur, it might trigger rebuilds to ensure the master repository incorporates the latest stable changes.|
+| `staging`| Integration| Serving as the primary integration branch, this is where features and fixes from the `development` branch are combined and tested cohesively. Before merging into `staging`, a code review ensures that the integrated features and fixes meet the required standards. The `staging` branch acts as a buffer before changes are moved to the `main` branch, ensuring that only well-tested and integrated code reaches production. If any bugs are discovered, they are addressed in the `bugFix` branch.|
+| `development`| Development Integration  | This branch is where all the development efforts converge. Features, represented by branches like `feature1`, `feature2`, and `feature3`, are developed independently. Once a feature is complete, a pull request is marked, signaling that it's ready for code review. After the review, and once any feedback is addressed, the feature is merged into the `development` branch. This ensures that features and fixes are integrated and initial tests are passed before moving to `staging`.|
+| Feature Branches (`feature1`, etc.)  | Feature Development| These branches are dedicated to the development of specific features or enhancements. They allow developers to work on new functionalities without affecting the main or development branches. As developers work on these branches, they can periodically open draft pull requests, allowing for early feedback and reviews. Once a feature is fully developed, tested, and reviewed, it's merged into the `development` branch.|
+| `bugFix`| Bug Fixes| In the event of a bug or issue, this branch is created to address and resolve it. This ensures that bug fixes are handled separately from feature development. After resolving the bug, a code review ensures the quality of the fix. Once reviewed, changes from this branch are merged back into the `development` branch.|
+<!-- prettier-ignore-end -->
 
 ### Branch graph
 

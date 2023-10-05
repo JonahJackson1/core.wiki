@@ -2,7 +2,7 @@
 
 ### Branch Overview
 
-In the submodule repository, a structured branching model ensures organized development, testing, and deployment of code. Here's a breakdown of the core branches and their roles:
+In the core repository, a structured branching model ensures organized development, testing, and deployment of code. Here's a breakdown of the core branches and their roles:
 
 <!-- prettier-ignore-start -->
 | Branch Name | Purpose | Description |
