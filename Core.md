@@ -29,10 +29,10 @@ When preparing a new production release, the `release/*` branch is used. This br
 ```mermaid
 gitGraph
   commit
+  branch release
   branch staging
   branch development
   branch hotfix
-  branch release
   branch submodule-a
 
   checkout submodule-a
@@ -46,8 +46,12 @@ gitGraph
   checkout staging
   merge development
 
+  checkout release
+  merge staging
+  commit tag: "preparing for release"
+
   checkout main
-  merge staging tag: "trigger a rebuild"
+  merge release tag: "trigger a rebuild"
 
   branch submodule-b
   checkout submodule-b
