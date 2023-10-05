@@ -4,28 +4,6 @@
 
 In the submodule repository, a structured branching model ensures organized development, testing, and deployment of code. Here's a breakdown of the core branches and their roles:
 
-#### `main` or `production` (Production Branch)
-
-The `main` or `production` branch represents the stable state that mirrors what's currently in production. All code in this branch should be deployable at any time. Changes are introduced to this branch through merges from the `staging` branch. Whenever such merges occur, it might trigger rebuilds to ensure the master repository incorporates the latest stable changes.
-
-#### `staging` (Integration Branch)
-
-Serving as the primary integration branch, `staging` is where features and fixes from the `development` branch are combined and tested cohesively. Before merging into `staging`, a code review ensures that the integrated features and fixes meet the required standards. The `staging` branch acts as a buffer before changes are moved to the `main` or `production` branch, ensuring that only well-tested and integrated code reaches production.
-
-#### `development` (Development Integration Branch)
-
-The `development` branch is a dynamic and active branch where all the development efforts converge. Features and bug fixes are merged into this branch before they are tested in `staging`. Once a feature or fix is complete, a pull request is marked, signaling that it's ready for code review. After the review, and once any feedback is addressed, the changes are merged into the `development` branch, ensuring they are integrated and initial tests are passed before moving to the integration testing phase in `staging`.
-
-#### `hotfix/*` (Quick Fixes Branch)
-
-For urgent fixes that need to be applied directly to the production code. These branches allow for rapid fixes to critical issues in the production environment. Once the fix is complete and tested, it's merged into the `main` or `production` branch and subsequently into other relevant branches to ensure consistency.
-
-#### `release/*` (Pre-release Branch)
-
-When preparing a new production release, the `release/*` branch is used. This branch allows for final testing and any meta-level changes needed for a release, such as updating documentation, version numbers, etc. Once the release is deemed stable, it's merged into the `main` or `production` branch and then back into the `development` and `staging` branches to ensure all branches have the latest changes.
-
-### Branch table
-
 <!-- prettier-ignore-start -->
 | Branch Name | Purpose | Description |
 |--------------|---------------|--------------|
