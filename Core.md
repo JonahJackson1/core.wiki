@@ -4,25 +4,25 @@
 
 In the submodule repository, a structured branching model ensures organized development, testing, and deployment of code. Here's a breakdown of the core branches and their roles:
 
-#### `main` (Production Branch)
+#### `main` or `production` (Production Branch)
 
-The `main` branch represents the production-ready state of the submodule. It mirrors what's currently deployed or ready for deployment. All code in this branch should be stable, tested, and reliable. Changes are introduced to this branch through merges from the `staging` branch. Whenever such merges occur, it might trigger rebuilds to ensure the master repository incorporates the latest stable changes.
+The `main` or `production` branch represents the stable state that mirrors what's currently in production. All code in this branch should be deployable at any time. Changes are introduced to this branch through merges from the `staging` branch. Whenever such merges occur, it might trigger rebuilds to ensure the master repository incorporates the latest stable changes.
 
 #### `staging` (Integration Branch)
 
-Serving as the primary integration branch, `staging` is where features and fixes from the `development` branch are combined and tested cohesively. Before merging into `staging`, a code review ensures that the integrated features and fixes meet the required standards. The `staging` branch acts as a buffer before changes are moved to the `main` branch, ensuring that only well-tested and integrated code reaches production. If any bugs are discovered at this stage, they are addressed in the `bugFix` branch before being reintegrated.
+Serving as the primary integration branch, `staging` is where features and fixes from the `development` branch are combined and tested cohesively. Before merging into `staging`, a code review ensures that the integrated features and fixes meet the required standards. The `staging` branch acts as a buffer before changes are moved to the `main` or `production` branch, ensuring that only well-tested and integrated code reaches production.
 
 #### `development` (Development Integration Branch)
 
-The `development` branch is a dynamic and active branch where all the development efforts converge. Features, represented by branches like `feature1`, `feature2`, and `feature3`, are developed independently. Once a feature is complete, a pull request is marked, signaling that it's ready for code review. After the review, and once any feedback is addressed, the feature is merged into the `development` branch. This ensures that features and fixes are integrated and initial tests are passed before moving to the integration testing phase in `staging`.
+The `development` branch is a dynamic and active branch where all the development efforts converge. Features and bug fixes are merged into this branch before they are tested in `staging`. Once a feature or fix is complete, a pull request is marked, signaling that it's ready for code review. After the review, and once any feedback is addressed, the changes are merged into the `development` branch, ensuring they are integrated and initial tests are passed before moving to the integration testing phase in `staging`.
 
-#### Feature Branches (`feature1`, `feature2`, `feature3`, etc.)
+#### `hotfix/*` (Quick Fixes Branch)
 
-These branches are dedicated to the development of specific features or enhancements. They allow developers to work on new functionalities without affecting the main or development branches. As developers work on these branches, they can periodically open draft pull requests, allowing for early feedback and reviews. Once a feature is fully developed, tested, and reviewed, it's merged into the `development` branch.
+For urgent fixes that need to be applied directly to the production code. These branches allow for rapid fixes to critical issues in the production environment. Once the fix is complete and tested, it's merged into the `main` or `production` branch and subsequently into other relevant branches to ensure consistency.
 
-#### `bugFix` (Bug Fixes Branch)
+#### `release/*` (Pre-release Branch)
 
-In the event of a bug or issue, the `bugFix` branch is created to address and resolve it. This ensures that bug fixes are handled separately from feature development. After resolving the bug, a code review ensures the quality of the fix. Once reviewed, changes from this branch are merged back into the `development` branch.
+When preparing a new production release, the `release/*` branch is used. This branch allows for final testing and any meta-level changes needed for a release, such as updating documentation, version numbers, etc. Once the release is deemed stable, it's merged into the `main` or `production` branch and then back into the `development` and `staging` branches to ensure all branches have the latest changes.
 
 ### Branch graph
 
@@ -31,16 +31,17 @@ gitGraph
   commit
   branch staging
   branch development
-  branch bugFix
-  branch submodule1Update
+  branch hotfix
+  branch release
+  branch submodule-a
 
-  checkout submodule1Update
+  checkout submodule-a
   commit
   commit
   commit
 
   checkout development
-  merge submodule1Update
+  merge submodule-a
 
   checkout staging
   merge development
@@ -48,41 +49,46 @@ gitGraph
   checkout main
   merge staging tag: "trigger a rebuild"
 
-  branch submodule2Update
-  checkout submodule2Update
+  branch submodule-b
+  checkout submodule-b
   commit tag: "introduced bug"
   commit
 
   checkout development
-  merge submodule2Update
+  merge submodule-b
 
   checkout staging
   merge development tag: "found a bug"
 
   checkout main
-  branch submodule3Update
-  checkout submodule3Update
+  branch submodule-c
+  checkout submodule-c
   commit
   commit
 
-  checkout bugFix
+  checkout hotfix
   merge staging
   commit tag: "fixed the bug"
 
   checkout development
-  merge bugFix tag: "merge bug fix"
+  merge hotfix tag: "merge bug fix"
 
-  checkout submodule3Update
+  checkout submodule-c
   commit
 
   checkout development
-  merge submodule3Update
+  merge submodule-c
 
   checkout staging
   merge development
 
+  checkout release
+  merge staging
+  commit tag: "preparing for release"
+
   checkout main
-  merge staging tag: "trigger a rebuild"
+  merge release tag: "trigger a rebuild"
+
 ```
 
 ## Possible automations
