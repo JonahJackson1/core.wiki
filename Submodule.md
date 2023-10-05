@@ -89,7 +89,9 @@ gitGraph
 
 ## Creating a new feature
 
-### **Idea Generation & Validation**:
+### New feature overview
+
+#### **Idea Generation & Validation**:
 
 - **What**:
   - Ideas for new features, enhancements, or fixes are initially drafted on a
@@ -104,7 +106,7 @@ gitGraph
 
 ---
 
-### **Issue Creation**:
+#### **Issue Creation**:
 
 - **What**:
   - Once the idea is fully fleshed out, including design and other necessary
@@ -117,7 +119,7 @@ gitGraph
 
 ---
 
-### **Dependency Check**:
+#### **Dependency Check**:
 
 - **What**:
   - Before starting development, check if the feature or fix has any
@@ -131,7 +133,7 @@ gitGraph
 
 ---
 
-### **Feature Branch Creation & Pull Request Initiation**:
+#### **Feature Branch Creation & Pull Request Initiation**:
 
 - **What**:
   - A new branch is created for each issue, ensuring isolated development. Each
@@ -149,7 +151,7 @@ gitGraph
 
 ---
 
-### **Automated Labeling & Feature Development**:
+#### **Automated Labeling & Feature Development**:
 
 - **What**:
   - An automated label "ready to code" is added to the issue. Developers then
@@ -169,7 +171,7 @@ gitGraph
 
 ---
 
-### **Branch Monitoring & Labeling**:
+#### **Branch Monitoring & Labeling**:
 
 - **What**:
   - An automated process, such as a GitHub Action or bot, periodically checks
@@ -185,7 +187,7 @@ gitGraph
 
 ---
 
-### **Pull Request Updates & Changelog Generation**:
+#### **Pull Request Updates & Changelog Generation**:
 
 - **What**:
   - Periodically, an automated process compiles all the commits into a summary
@@ -203,7 +205,7 @@ gitGraph
 
 ---
 
-### **Merge Conflict Resolution**:
+#### **Merge Conflict Resolution**:
 
 - **What**:
   - If conflicts arise between the PR and the main branch, they are addressed by
@@ -217,7 +219,7 @@ gitGraph
 
 ---
 
-### **Developer Tagging & Code Review**:
+#### **Developer Tagging & Code Review**:
 
 - **What**:
   - Developers tag PRs for review when they're ready. PRs are then reviewed by
@@ -231,7 +233,7 @@ gitGraph
 
 ---
 
-### **Code Review Feedback & Iteration**:
+#### **Code Review Feedback & Iteration**:
 
 - **What**:
   - After the PR is reviewed, feedback is provided. Developers then iterate on the code, making necessary changes based on the feedback.
@@ -242,7 +244,7 @@ gitGraph
 
 ---
 
-### **Testing & Quality Assurance**:
+#### **Testing & Quality Assurance**:
 
 - **What**:
   - Once the PR has been reviewed and is deemed ready, it undergoes a testing phase. This includes unit tests, integration tests, and possibly user acceptance testing (UAT).
@@ -253,7 +255,7 @@ gitGraph
 
 ---
 
-### **Merging to Development and Staging**:
+#### **Merging to Development and Staging**:
 
 - **What**:
   - After successful testing, the feature branch is first merged into the `development` branch. Once all features planned for a release cycle are in `development` and tested together, they are merged into the `staging` branch for another round of testing.
@@ -263,7 +265,7 @@ gitGraph
 
 ---
 
-### **Final Testing in Staging**:
+#### **Final Testing in Staging**:
 
 - **What**:
   - Changes in the `staging` branch undergo a final round of testing to ensure everything is ready for production.
@@ -273,13 +275,31 @@ gitGraph
 
 ---
 
-### **Merging to Main & Triggering Master Rebuild**:
+#### **Merging to Main & Triggering Master Rebuild**:
 
 - **What**:
   - Once everything is tested and approved in `staging`, changes are merged into the `main` branch. Merging into `main` triggers a rebuild in the master repository to incorporate the latest changes from the submodule.
 - **Why**:
   - **Deployment**: Prepares the code for production deployment.
   - **Synchronization**: Ensures the master repository is up-to-date with the latest stable changes from all submodules.
+
+### New feature graph
+
+```mermaid
+---
+title: Gitflow general overview - 9.27.2023
+---
+graph TD
+    A["Idea Generation & Validation"] --> B["Issue Creation"]
+    B --> C["Dependency Check"]
+    C --> D["Feature Branch Creation & Pull Request Initiation"]
+    D --> E["Automated Labeling & Feature Development"]
+    E --> F["Developer Tagging & Code Review"]
+    F --> G["Staging Deployment & Backup Before Release"]
+    G --> H["Release Preparations & UAT"]
+    H --> I["Tagging, Release & Post-Release Training"]
+
+```
 
 ## Possible automations
 
