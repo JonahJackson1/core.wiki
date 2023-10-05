@@ -99,9 +99,9 @@ gitGraph
 graph TD
 A["Idea Generation & Validation"] --> B["Issue Creation"]
 B --> C["Dependency Check"]
-C --> D["Feature Branch Creation & Pull Request Initiation"]
+C --> D["Feature Branch Creation & Open Pull Request for `development`"]
 D --> E["Automated Labeling & Feature Development"]
-E --> F["Open Pull Request for `development` & Code Review"]
+E --> F["Code Review"]
 F --> G["Merge to `development` & Integration Testing"]
 G --> H["Open Pull Request for `staging` & Code Review"]
 H --> I["Merge to `staging` & UAT"]
