@@ -91,19 +91,22 @@ gitGraph
 
 ### New feature flow
 
+---
+
+## Submodule Branching Workflow
+
 ```mermaid
----
-title: Gitflow general overview - 9.27.2023
----
 graph TD
-    A["Idea Generation & Validation"] --> B["Issue Creation"]
-    B --> C["Dependency Check"]
-    C --> D["Feature Branch Creation & Pull Request Initiation"]
-    D --> E["Automated Labeling & Feature Development"]
-    E --> F["Developer Tagging & Code Review"]
-    F --> G["Staging Deployment & Backup Before Release"]
-    G --> H["Release Preparations & UAT"]
-    H --> I["Tagging, Release & Post-Release Training"]
+A["Idea Generation & Validation"] --> B["Issue Creation"]
+B --> C["Dependency Check"]
+C --> D["Feature Branch Creation & Pull Request Initiation"]
+D --> E["Automated Labeling & Feature Development"]
+E --> F["Open Pull Request for `development` & Code Review"]
+F --> G["Merge to `development` & Integration Testing"]
+G --> H["Open Pull Request for `staging` & Code Review"]
+H --> I["Merge to `staging` & UAT"]
+I --> J["Open Pull Request for `main` & Final Review"]
+J --> K["Merge to `main` & Trigger Master Rebuild"]
 
 ```
 
