@@ -89,6 +89,24 @@ gitGraph
 
 ## Creating a new feature
 
+### New feature flow
+
+```mermaid
+---
+title: Gitflow general overview - 9.27.2023
+---
+graph TD
+    A["Idea Generation & Validation"] --> B["Issue Creation"]
+    B --> C["Dependency Check"]
+    C --> D["Feature Branch Creation & Pull Request Initiation"]
+    D --> E["Automated Labeling & Feature Development"]
+    E --> F["Developer Tagging & Code Review"]
+    F --> G["Staging Deployment & Backup Before Release"]
+    G --> H["Release Preparations & UAT"]
+    H --> I["Tagging, Release & Post-Release Training"]
+
+```
+
 ### New feature overview
 
 #### **Idea Generation & Validation**:
@@ -282,24 +300,6 @@ gitGraph
 - **Why**:
   - **Deployment**: Prepares the code for production deployment.
   - **Synchronization**: Ensures the master repository is up-to-date with the latest stable changes from all submodules.
-
-### New feature graph
-
-```mermaid
----
-title: Gitflow general overview - 9.27.2023
----
-graph TD
-    A["Idea Generation & Validation"] --> B["Issue Creation"]
-    B --> C["Dependency Check"]
-    C --> D["Feature Branch Creation & Pull Request Initiation"]
-    D --> E["Automated Labeling & Feature Development"]
-    E --> F["Developer Tagging & Code Review"]
-    F --> G["Staging Deployment & Backup Before Release"]
-    G --> H["Release Preparations & UAT"]
-    H --> I["Tagging, Release & Post-Release Training"]
-
-```
 
 ## Possible automations
 
