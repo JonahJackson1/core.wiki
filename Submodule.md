@@ -166,6 +166,58 @@ In the event of a bug or issue, the `bugFix` branch is created to address and re
   - **Mentoring**: Helps junior developers learn.
   - **Error Detection**: Increases the chance of spotting mistakes.
 
+---
+
+### **Code Review Feedback & Iteration**:
+
+- **What**:
+  - After the PR is reviewed, feedback is provided. Developers then iterate on the code, making necessary changes based on the feedback.
+- **Why**:
+  - **Quality Assurance**: Ensures that the code meets the team's standards.
+  - **Collaboration**: Allows for collective ownership and improvement of the code.
+  - **Learning**: Provides opportunities for developers to learn from feedback.
+
+---
+
+### **Testing & Quality Assurance**:
+
+- **What**:
+  - Once the PR has been reviewed and is deemed ready, it undergoes a testing phase. This includes unit tests, integration tests, and possibly user acceptance testing (UAT).
+- **Why**:
+  - **Reliability**: Ensures that the code functions as expected.
+  - **Bug Detection**: Identifies and rectifies any issues before they reach production.
+  - **Stability**: Confirms that the new changes don't adversely affect existing functionality.
+
+---
+
+### **Merging to Development and Staging**:
+
+- **What**:
+  - After successful testing, the feature branch is first merged into the `development` branch. Once all features planned for a release cycle are in `development` and tested together, they are merged into the `staging` branch for another round of testing.
+- **Why**:
+  - **Integration**: Allows for features to be tested together, ensuring compatibility.
+  - **Staging**: Provides a near-production environment for final testing before release.
+
+---
+
+### **Final Testing in Staging**:
+
+- **What**:
+  - Changes in the `staging` branch undergo a final round of testing to ensure everything is ready for production.
+- **Why**:
+  - **Prevention**: Reduces the chances of bugs making it to the production environment.
+  - **Validation**: Confirms that the application behaves as expected in a production-like environment.
+
+---
+
+### **Merging to Main & Triggering Master Rebase**:
+
+- **What**:
+  - Once everything is tested and approved in `staging`, changes are merged into the `main` branch. Merging into `main` triggers a rebase in the master repository to incorporate the latest changes from the submodule.
+- **Why**:
+  - **Deployment**: Prepares the code for production deployment.
+  - **Synchronization**: Ensures the master repository is up-to-date with the latest stable changes from all submodules.
+
 ## Possible automations
 
 ### General overview
