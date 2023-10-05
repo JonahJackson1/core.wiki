@@ -210,10 +210,10 @@ In the event of a bug or issue, the `bugFix` branch is created to address and re
 
 ---
 
-### **Merging to Main & Triggering Master Rebase**:
+### **Merging to Main & Triggering Master Rebuild**:
 
 - **What**:
-  - Once everything is tested and approved in `staging`, changes are merged into the `main` branch. Merging into `main` triggers a rebase in the master repository to incorporate the latest changes from the submodule.
+  - Once everything is tested and approved in `staging`, changes are merged into the `main` branch. Merging into `main` triggers a rebuild in the master repository to incorporate the latest changes from the submodule.
 - **Why**:
   - **Deployment**: Prepares the code for production deployment.
   - **Synchronization**: Ensures the master repository is up-to-date with the latest stable changes from all submodules.
@@ -223,3 +223,22 @@ In the event of a bug or issue, the `bugFix` branch is created to address and re
 ### General overview
 
 ### Creating a new feature
+
+<!-- prettier-ignore-start -->
+| Workflow Step | Automation Idea | Description|
+|---------------|-----------------|------------|
+| Idea Generation & Validation| Automated Project Board Management| Use GitHub Actions to automatically move items on a project board based on labels or comments.               |
+| Issue Creation| Issue Templates| Use issue templates to ensure consistency and completeness when creating new issues.|
+| Dependency Check| Dependency Scanning| Use Dependabot or similar tools to automatically check for updates or vulnerabilities in dependencies.|
+| Feature Branch Creation & PR Initiation| Automated PR Checks| Automatically run tests and other checks when a PR is opened or updated using GitHub Actions.|
+| Automated Labeling & Feature Development| Label Automation| Use GitHub Actions or bots to automatically add labels to issues or PRs based on certain criteria.|
+| Branch Monitoring & Labeling| Stale Branch Detection| Use GitHub Actions to detect and label stale branches or those that need rebasing.|
+| Pull Request Updates & Changelog Generation| Automated Changelog Updates| Use tools like `standard-version` or `auto-changelog` to automatically update the changelog.|
+| Merge Conflict Resolution| Conflict Notification| Use GitHub Actions to notify developers when their PRs have conflicts that need resolution.|
+| Developer Tagging & Code Review| Automated Review Requests| Automatically request reviews from team members based on code ownership or other criteria.|
+| Code Review Feedback & Iteration| Automated Feedback Collection| Use tools or integrations to gather and present feedback in a structured manner.|
+| Testing & Quality Assurance| CI/CD Testing Automation| Use GitHub Actions or other CI/CD tools to automatically run tests on code pushed to `development` or `staging`. |
+| Merging to Development and Staging| Automated Merge Flow| Use GitHub Actions to automate the merging process between branches based on certain triggers or conditions. |
+| Final Testing in Staging| Automated Deployment to Staging Environment| Automatically deploy changes to a staging environment for testing using CI/CD tools.|
+| Merging to Main & Triggering Master Rebuild| Master Rebuild Trigger| Use webhooks or GitHub Actions to notify the master repository to rebuild when changes are merged to `main`. |
+<!-- prettier-ignore-end -->
