@@ -24,6 +24,69 @@ These branches are dedicated to the development of specific features or enhancem
 
 In the event of a bug or issue, the `bugFix` branch is created to address and resolve it. This ensures that bug fixes are handled separately from feature development. After resolving the bug, a code review ensures the quality of the fix. Once reviewed, changes from this branch are merged back into the `development` branch.
 
+### Branch graph
+
+```mermaid
+
+gitGraph
+  commit
+  branch staging
+  branch development
+  branch bugFix
+  branch feature1
+
+  checkout feature1
+  commit
+  commit
+  commit
+
+  checkout development
+  merge feature1
+
+  checkout staging
+  merge development
+
+  checkout main
+  merge staging tag: "trigger a rebase"
+
+  branch feature2
+  checkout feature2
+  commit tag: "introduced bug"
+  commit
+
+  checkout development
+  merge feature2
+
+  checkout staging
+  merge development tag: "found a bug"
+
+  checkout main
+  branch feature3
+  checkout feature3
+  commit
+  commit
+
+  checkout bugFix
+  merge staging
+  commit tag: "fixed the bug"
+
+  checkout development
+  merge bugFix tag: "merge bug fix"
+
+  checkout feature3
+  commit
+
+  checkout development
+  merge feature3
+
+  checkout staging
+  merge development
+
+  checkout main
+  merge staging tag: "trigger a rebase"
+
+```
+
 ## Creating a new feature
 
 ### **Idea Generation & Validation**:
