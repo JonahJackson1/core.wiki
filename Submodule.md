@@ -91,9 +91,7 @@ gitGraph
 
 ### New feature flow
 
----
-
-## Submodule Branching Workflow
+#### Submodule Branching Workflow
 
 ```mermaid
 graph TD
