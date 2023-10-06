@@ -2,7 +2,9 @@
 
 ### Branch Overview
 
-In the core repository, a structured branching model ensures organized development, testing, and deployment of code. Here's a breakdown of the core branches and their roles:
+In the core repository, a structured branching model ensures organized
+development, testing, and deployment of code. Here's a breakdown of the core
+branches and their roles:
 
 <!-- prettier-ignore-start -->
 | Branch Name | Purpose | Description |
@@ -82,6 +84,163 @@ gitGraph
 
   checkout main
   merge release tag: "trigger a rebuild"
+
+```
+
+### Core Repository Workflow
+
+#### 1. **Initialization**:
+
+- The core repository is initialized either manually or through a trigger.
+- Main branches (`main`, `staging`, and `development`) are created.
+- Branch protection rules are set up for the main branches to ensure code
+  quality and prevent direct pushes.
+- Access controls and permissions are configured to define roles and
+  responsibilities within the repository.
+
+#### 2. **Project Board Creation**:
+
+- A project board is set up within the core repository.
+- Columns are defined to represent the development lifecycle:
+  - Ideas
+  - Bugs
+  - Feature Development
+  - In Testing
+  - Review
+  - Ready for Staging
+  - Ready for Production
+  - Completed
+  - Backlog
+
+#### 3. **Branch Management**:
+
+- **Feature Branches**: Created based on project cards from the "Ideas" column.
+- **Hotfix/Bugfix Branches**: Created based on critical bugs or issues,
+  especially from the "Bugs" column.
+- **Submodule Integration** (Optional): Repositories based on app/feature
+  branches can be integrated as submodules in the core repository.
+- **Staleness Check**: After every `X` commits to the `main` branch, all other
+  branches are checked. If they are more than `X` commits behind `main`, they
+  are labeled as "Stale" or "Needs Rebase".
+
+#### 4. **Issues & Pull Requests (PRs)**:
+
+- Templates for issues and PRs are created to standardize submissions.
+- Automated labeling is set up for issues and PRs based on predefined criteria.
+- PRs are created for every new branch (excluding `main`, `staging`, and
+  `development`).
+- PRs undergo a review process:
+  - Code is reviewed by designated code reviewers.
+  - Feedback is provided and necessary changes are made.
+  - Changelogs are automatically generated to document changes.
+  - CI/CD pipelines run automated tests on PR updates.
+  - Notifications are sent out for PR reviews, stale branches, and merge
+    conflicts.
+- Merging a PR into `development` triggers a PR for `staging`
+- Merging into `staging` triggers a PR for `main`.
+
+#### 5. **Testing & Deployment**:
+
+- Code in the "In Testing" column undergoes rigorous testing.
+- Any bugs or issues found are documented and moved to the "Bugs" column for
+  resolution.
+- Once all tests are passed, the code (or feature) is ready for deployment.
+- The project card is moved to the "Ready for Production" column and,
+  post-deployment, to the "Completed" column.
+
+#### 6. **Backup & Monitoring**:
+
+- Backup solutions are configured for the core repository to ensure data safety
+  and recovery.
+- Tools are integrated for code quality checks, performance monitoring, and
+  other metrics.
+
+#### 7. **Documentation**:
+
+- The workflow, branching strategy, and other processes are documented to
+  provide clarity and guidance to the team.
+
+#### Workflow Graph
+
+```mermaid
+graph TD
+
+A[Initialization]
+    A1[Create core repository]
+    A2[Create main branches]
+    A3[Set branch protection rules]
+    A4[Configure access controls]
+
+B[Project Board Creation]
+    B1[Set up project board]
+    B2[Define columns]
+    B3[Issue Drafting / Creation]
+
+    C1a[Create Feature Branches]
+    C1b[Create Hotfix/Bugfix Branches]
+    C2[Optional: Integrate Submodules]
+    C3[Staleness Checks]
+
+D[Issues & PRs]
+    D1[Create templates]
+    D2[Automated labeling]
+
+    D3[Create PRs]
+    D4[Review process]
+    D5[PR triggers]
+    Commit[Commits]
+    Test[Code testing]
+
+
+E[Testing & Deployment]
+    E1[Code testing]
+    E2[Document bugs]
+    E3[Deployment readiness]
+    E4[Move to Completed]
+
+F[Backup & Monitoring]
+    F1[Configure backups]
+    F2[Integrate monitoring tools]
+
+
+
+A --> A1
+A1 --> A2
+A2 --> A3
+A3 --> A4
+
+A --> B
+B --> B1
+B1 --> B2
+B2 --> B3
+B3 --> D2
+
+
+D2 --> C1a
+D2 --> C1b
+C1a --> C2
+C1b --> D3
+C2 --> D3
+D3 --> C3
+C3 --> D4
+D4 --> D5
+
+D3 --> Commit --> Test --> D4
+
+A --> D
+D --> D1
+
+
+A --> E
+E --> E1
+E1 --> E2
+E2 --> E3
+E3 --> E4
+
+A --> F
+F --> F1
+F1 --> F2
+
 
 ```
 
