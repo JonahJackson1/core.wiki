@@ -2,9 +2,8 @@
 
 ### Branch Overview
 
-In the core repository, a structured branching model ensures organized
-development, testing, and deployment of code. Here's a breakdown of the core
-branches and their roles:
+In the core repository, a structured branching model ensures organized development, testing, and deployment of code.
+Here's a breakdown of the core branches and their roles:
 
 <!-- prettier-ignore-start -->
 | Branch Name | Purpose | Description |
@@ -93,10 +92,8 @@ gitGraph
 
 - The core repository is initialized either manually or through a trigger.
 - Main branches (`main`, `staging`, and `development`) are created.
-- Branch protection rules are set up for the main branches to ensure code
-  quality and prevent direct pushes.
-- Access controls and permissions are configured to define roles and
-  responsibilities within the repository.
+- Branch protection rules are set up for the main branches to ensure code quality and prevent direct pushes.
+- Access controls and permissions are configured to define roles and responsibilities within the repository.
 
 #### 2. **Project Board Creation**:
 
@@ -115,50 +112,41 @@ gitGraph
 #### 3. **Branch Management**:
 
 - **Feature Branches**: Created based on project cards from the "Ideas" column.
-- **Hotfix/Bugfix Branches**: Created based on critical bugs or issues,
-  especially from the "Bugs" column.
-- **Submodule Integration** (Optional): Repositories based on app/feature
-  branches can be integrated as submodules in the core repository.
-- **Staleness Check**: After every `X` commits to the `main` branch, all other
-  branches are checked. If they are more than `X` commits behind `main`, they
-  are labeled as "Stale" or "Needs Rebase".
+- **Hotfix/Bugfix Branches**: Created based on critical bugs or issues, especially from the "Bugs" column.
+- **Submodule Integration** (Optional): Repositories based on app/feature branches can be integrated as submodules in
+  the core repository.
+- **Staleness Check**: After every `X` commits to the `main` branch, all other branches are checked. If they are more
+  than `X` commits behind `main`, they are labeled as "Stale" or "Needs Rebase".
 
 #### 4. **Issues & Pull Requests (PRs)**:
 
 - Templates for issues and PRs are created to standardize submissions.
 - Automated labeling is set up for issues and PRs based on predefined criteria.
-- PRs are created for every new branch (excluding `main`, `staging`, and
-  `development`).
+- PRs are created for every new branch (excluding `main`, `staging`, and `development`).
 - PRs undergo a review process:
   - Code is reviewed by designated code reviewers.
   - Feedback is provided and necessary changes are made.
   - Changelogs are automatically generated to document changes.
   - CI/CD pipelines run automated tests on PR updates.
-  - Notifications are sent out for PR reviews, stale branches, and merge
-    conflicts.
+  - Notifications are sent out for PR reviews, stale branches, and merge conflicts.
 - Merging a PR into `development` triggers a PR for `staging`
 - Merging into `staging` triggers a PR for `main`.
 
 #### 5. **Testing & Deployment**:
 
 - Code in the "In Testing" column undergoes rigorous testing.
-- Any bugs or issues found are documented and moved to the "Bugs" column for
-  resolution.
+- Any bugs or issues found are documented and moved to the "Bugs" column for resolution.
 - Once all tests are passed, the code (or feature) is ready for deployment.
-- The project card is moved to the "Ready for Production" column and,
-  post-deployment, to the "Completed" column.
+- The project card is moved to the "Ready for Production" column and, post-deployment, to the "Completed" column.
 
 #### 6. **Backup & Monitoring**:
 
-- Backup solutions are configured for the core repository to ensure data safety
-  and recovery.
-- Tools are integrated for code quality checks, performance monitoring, and
-  other metrics.
+- Backup solutions are configured for the core repository to ensure data safety and recovery.
+- Tools are integrated for code quality checks, performance monitoring, and other metrics.
 
 #### 7. **Documentation**:
 
-- The workflow, branching strategy, and other processes are documented to
-  provide clarity and guidance to the team.
+- The workflow, branching strategy, and other processes are documented to provide clarity and guidance to the team.
 
 #### Workflow Graph
 
@@ -273,3 +261,37 @@ F1 --> F2
 | Deployment | Automated Deployment | Use CI/CD tools to automatically deploy changes from the main branch of the master repository to the production environment. |
 
 <!-- prettier-ignore-end -->
+
+## Submodule git commands
+
+| Command                                       | Description                                                                                                                       | Example                                                                   |
+| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `git submodule add [repository] [path]`       | Add a new submodule to the current repository.                                                                                    | `git submodule add https://github.com/user/repo.git libs/repo`            |
+| `git submodule init`                          | Initialize the submodules recorded in the index.                                                                                  | `git submodule init`                                                      |
+| `git submodule update`                        | Fetch the submodule and check out the commit recorded in the superproject.                                                        | `git submodule update`                                                    |
+| `git submodule update --init`                 | Initialize and update the submodule in one command.                                                                               | `git submodule update --init`                                             |
+| `git submodule update --recursive`            | Update the submodule and any nested submodules it contains.                                                                       | `git submodule update --recursive`                                        |
+| `git submodule foreach [command]`             | Execute a shell command in each checked-out submodule.                                                                            | `git submodule foreach git pull`                                          |
+| `git submodule status`                        | Show the status of the submodule (commit it points to).                                                                           | `git submodule status`                                                    |
+| `git submodule deinit [path]`                 | Unregister the given submodule.                                                                                                   | `git submodule deinit libs/repo`                                          |
+| `git submodule sync`                          | Synchronize submodule's remote URL configuration based on the superproject's configuration.                                       | `git submodule sync`                                                      |
+| `git submodule absorbgitdirs`                 | If a submodule has a `.git` directory, move the `.git` directory from a submodule to the superproject's `.git/modules` directory. | `git submodule absorbgitdirs`                                             |
+| `git clone --recurse-submodules [repository]` | Clone a repository and all its submodules.                                                                                        | `git clone --recurse-submodules https://github.com/user/superproject.git` |
+| `git pull --recurse-submodules`               | Pull from the superproject and all its submodules.                                                                                | `git pull --recurse-submodules`                                           |
+| `git push --recurse-submodules=check`         | Check if all submodule commits used by the superproject have been pushed.                                                         | `git push --recurse-submodules=check`                                     |
+| `git push --recurse-submodules=on-demand`     | Push all changed submodules (that have been pushed).                                                                              | `git push --recurse-submodules=on-demand`                                 |
+
+### Add a submodule
+
+```
+git submodule add https://github.com/<user or organization>/<repository>.git
+                  - ex. https://github.com/JonahsOrg/submodule-b.git
+
+git add .gitmodules <repository>
+                    - ex. submodule-b
+
+git commit -m "added <repository> to core"
+              - ex. "added submodule-b to core"
+
+git push
+```
