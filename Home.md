@@ -116,3 +116,51 @@
       serve as the source of truth for all other apps --or-- master repo
       aggregates issues from other apps - Master repo - buyer repo - flipper
       repo - admin repo
+
+
+
+--------
+
+
+
+### **Project Management System Overview**
+
+Our project management system is structured around a core repository, which serves as the central hub, orchestrating the integration and management of various submodule repositories. This hierarchical approach ensures modularity, scalability, and efficient project tracking.
+
+#### **1. Core Repository: The Central Hub**
+
+- **Role**: The core repository is pivotal, overseeing the entire project's lifecycle and ensuring seamless integration of all submodules.
+  
+- **Master Project**: Within the core, a "master project" is responsible for the initiation and management of submodules. It provides a structured framework to track each submodule's progress, features, and status.
+  
+- **Submodule Creation**:
+  - A project card draft is formulated, detailing the prospective submodule.
+  - Upon conversion of this draft into an issue, a new repository is birthed and subsequently linked as a submodule to the core repository.
+  - A dedicated "submodule branch" is instantiated for integrating changes. Concurrently, a pull request is initialized, marking the commencement of the integration process.
+  - To streamline the development process within the submodule, a template project is instantiated and linked, providing a structured framework for development.
+  - Progress tracking is facilitated by transitioning the submodule's project card to the "development" phase within the master project.
+
+#### **2. Submodule Repositories: Development Units**
+
+- **Role**: Each submodule encapsulates a distinct development unit, focusing on specific features or functionalities.
+
+- **Project Management**:
+  - Development begins with the creation of a project item draft, meticulously detailed based on a predefined issue template.
+  - Developers classify the issue type (defaulting to "task" if unspecified) as either a "feature", "bug", or other classifications.
+  - GitHub actions, upon detecting the issue type, autonomously create the appropriate branch (e.g., "feature" or "bug").
+  - Post-development and subsequent code reviews, feature branches are merged into the "development" branch.
+  - After rigorous testing and final reviews, the "development" branch is integrated into the "staging" branch, prepping it for production.
+  - Any modifications to the main branch of a submodule trigger a build process in the corresponding feature branch of the core repository.
+
+#### **3. Integration & Deployment Workflow**
+
+- **Branch Monitoring**: The core repository vigilantly monitors pushes to feature branches.
+  
+- **Review & Integration**:
+  - Upon detecting changes, the original pull request is flagged for code review.
+  - Post-review, if the code aligns with the current environment standards, it's merged into the "development" branch. This merger instigates a rebuild, ensuring the core repository is updated with the latest changes from all submodules.
+  - A pull request from the "development" to the "staging" branch is immediately initialized, marking the onset of final testing and pre-release preparations.
+  
+- **Release & Deployment**:
+  - Once the "staging" branch is deemed production-ready, it's merged into the "main" branch.
+  - This merger automatically triggers the generation of a release and its corresponding tag, culminating in the deployment to production.
