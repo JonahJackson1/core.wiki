@@ -41,6 +41,9 @@ Submodules utilize projects to manage the development process. A project item dr
   - Continuous.
 - **Usage**: 
   - Only stable, tested code should be merged into this branch. It reflects the codebase that's currently deployed or ready for deployment.
+- **Releases/Tags**:
+  - When significant milestones are reached or after a set period, a release is created from the main branch.
+  - Each release is tagged with a version number (e.g., `v1.2.3`), providing clear checkpoints in the project's history.
 
 ### 2. **Staging (or `test` or `QA`) Branch**
 - **Purpose**: 
@@ -67,9 +70,13 @@ Submodules utilize projects to manage the development process. A project item dr
   - Short-lived. Merged back into both the main and development branches and then deleted.
 - **Usage**: 
   - Ensures critical issues are addressed without waiting for the regular feature development and release cycle.
+- **Releases/Tags**:
+  - After a hotfix is merged into the main branch, a new release is created to document the fix.
+  - This release is tagged with an incremented version number (e.g., from `v1.2.3` to `v1.2.4`).
 
 ## Recommendation
-Given that the core repository is crucial for managing submodules, it's essential to maintain a clear and structured branching strategy. This setup ensures that changes are tested at multiple levels before reaching the production environment, minimizing potential disruptions or issues.
+Given that the core repository is crucial for managing submodules, it's essential to maintain a clear and structured branching strategy. Incorporating releases and tags provides checkpoints in the project's lifecycle, allowing for better tracking, documentation, and potential rollback scenarios.
+
 
 
 ## Feature Branch Development within Submodules
@@ -148,16 +155,18 @@ For most projects, especially those with multiple developers, having a developme
 
 - After successful testing in `staging`, the core repository's `staging` branch is merged into `main`, updating the submodule references accordingly.
 - The production environment now reflects the latest stable versions of both the core repository and all its submodules.
+- A new release is created and tagged in the `main` branch, marking this point in the project's history.
 
 ### 6. **Hotfixes**
 
 - If critical issues arise in production, `hotfix` branches can be created in either the core repository or the affected submodule.
 - Once the hotfix is tested and verified, it's merged into the necessary branches (`main`, `staging`, and `development`) in both the core and submodule (if applicable).
-- The core repository then updates its submodule references to reflect the hotfix.
+- The core repository then updates its submodule references to reflect the hotfix and a new release is created and tagged, documenting the hotfix in the project's history.
 
 ## Summary
 
-The core repository acts as an orchestrator, ensuring that all submodules are integrated and tested together in a unified environment. The branching strategies provide a structured pathway for changes, from individual feature development in submodules to final deployment in the core's production environment. This layered approach ensures maximum stability and minimizes potential integration issues.
+The core repository acts as an orchestrator, ensuring that all submodules are integrated and tested together in a unified environment. The branching strategies, coupled with the use of releases and tags, provide a structured pathway for changes, from individual feature development in submodules to final deployment in the core's production environment. This layered approach ensures maximum stability and minimizes potential integration issues, while also maintaining a clear and documented history of the project's progression.
+
 
 -----------
 
