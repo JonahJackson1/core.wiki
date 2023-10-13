@@ -1,37 +1,3 @@
-In order to use a task list properly in github. Issues will need to be created without creating a feature branch, etc.
-Those should be triggered by attaching a label. By doing this code reviewers can add sub-tickets to an issue if the
-requirements change, a bug was found, etc.
-
-
-
-To create a feature branch 
- - Create an issue ticket then attach the feature label
-
-To create a hotfix branch
- - Create an issue ticket then attach the hotfix label
-
-To create a bugfix branch
- - Create an issue ticket then attach the bugfix label
-
-To create a submodule repository
- - Create an issue ticket on the core repository then attach the submodule label
- - Also triggers the feature branch action
-
-
------------
-
-The core repository is the manager of its associated submodules.
-
-The core repository is the main hub for the entire project. It has a "master project" that handles the creation and management of submodules. A project card draft is used to detail the submodule, ideally tracking the module's features and status. Once a project draft is converted to an issue, a repository is created and linked to the core repository. Additionally the repository has a template project created and linked to it. The submodule's project card is moved to the development stage in the master project. 
-
-Submodules utilize projects to manage the development process. A project item draft is created and fully detailed based on an issue template. A user must mark the type (feature, bug, etc. (defaults to task)). Once the draft is converted to an issue a github action detects the type and makes a branch (feature or bug accordingly (unless it is a task type)). A feature branch is merged into the development branch after a code review etc. The development branch is merged into staging for final reviews / testing. Next the staging branch is merged into the main branch. 
-
-<!-- Once a submodule detects a change in the main branch it should trigger a build in the core repository's associated feature branch.  -->
-
-<!-- When the core repository detects a push to a feature branch, the original pull request marked for the code to be reviewed. If the code is fine in the current env, the code is merged into the development branch triggering a rebuild for the changes to be integrated with all the latest changes from other submodules. A pull request is immediately opened from the development branch to the staging branch for final testing before preparing for a release. Once merged into staging, a new pr is opened from staging to main. Once merged into main, a release and tag are automatically generated which are then pushed to production. -->
-
------------
-
 ## Branching Strategy for Core Repository
 
 ### 1. **Main (or `master` or `production`) Branch**
@@ -209,3 +175,39 @@ possible core repo structure
 ├── next.config.js
 └── ...
 ```
+
+---
+
+In order to use a task list properly in github. Issues will need to be created without creating a feature branch, etc.
+Those should be triggered by attaching a label. By doing this code reviewers can add sub-tickets to an issue if the
+requirements change, a bug was found, etc.
+
+
+
+To create a feature branch 
+ - Create an issue ticket then attach the feature label
+
+To create a hotfix branch
+ - Create an issue ticket then attach the hotfix label
+
+To create a bugfix branch
+ - Create an issue ticket then attach the bugfix label
+
+To create a submodule repository
+ - Create an issue ticket on the core repository then attach the submodule label
+ - Also triggers the feature branch action
+
+
+-----------
+
+The core repository is the manager of its associated submodules.
+
+The core repository is the main hub for the entire project. It has a "master project" that handles the creation and management of submodules. A project card draft is used to detail the submodule, ideally tracking the module's features and status. Once a project draft is converted to an issue, a repository is created and linked to the core repository. Additionally the repository has a template project created and linked to it. The submodule's project card is moved to the development stage in the master project. 
+
+Submodules utilize projects to manage the development process. A project item draft is created and fully detailed based on an issue template. A user must mark the type (feature, bug, etc. (defaults to task)). Once the draft is converted to an issue a github action detects the type and makes a branch (feature or bug accordingly (unless it is a task type)). A feature branch is merged into the development branch after a code review etc. The development branch is merged into staging for final reviews / testing. Next the staging branch is merged into the main branch. 
+
+<!-- Once a submodule detects a change in the main branch it should trigger a build in the core repository's associated feature branch.  -->
+
+<!-- When the core repository detects a push to a feature branch, the original pull request marked for the code to be reviewed. If the code is fine in the current env, the code is merged into the development branch triggering a rebuild for the changes to be integrated with all the latest changes from other submodules. A pull request is immediately opened from the development branch to the staging branch for final testing before preparing for a release. Once merged into staging, a new pr is opened from staging to main. Once merged into main, a release and tag are automatically generated which are then pushed to production. -->
+
+-----------
