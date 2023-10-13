@@ -166,6 +166,29 @@ clear and documented history of the project's progression.
 
 ---
 
+```mermaid
+
+sequenceDiagram
+    participant CoreRepo as Core Repository
+    participant Submodule as Submodule
+
+    Submodule->>CoreRepo: Feature development in feature branch
+    Submodule->>CoreRepo: Merge feature into submodule's development branch
+    CoreRepo->>Submodule: Update submodule references in core's development branch
+    CoreRepo->>Submodule: Integration testing in core's development environment
+    CoreRepo->>Submodule: Merge core's development into staging branch
+    CoreRepo->>Submodule: Rigorous testing in staging environment
+    CoreRepo->>Submodule: Merge staging into main and update submodule references
+    CoreRepo->>Submodule: Create and tag a new release
+    Submodule->>CoreRepo: Hotfix development in hotfix branch (if needed)
+    CoreRepo->>Submodule: Update submodule references for hotfix (if needed)
+    CoreRepo->>Submodule: Create and tag a new release for hotfix (if needed)
+
+
+```
+
+---
+
 In order to use a task list properly in github. Issues will need to be created without creating a feature branch, etc.
 Those should be triggered by attaching a label. By doing this code reviewers can add sub-tickets to an issue if the
 requirements change, a bug was found, etc.
