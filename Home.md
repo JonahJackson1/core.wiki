@@ -1,9 +1,3 @@
-We have been using a mono-repository system for a long time with user branches. When we first started, this was fine. We had fewer people and it was easy enough to coordinate the projects amongst the individual teams. Now that we have begun to expand all of our teams and are constantly adding more and more people, we’ll have to make some adjustments. 
-
-
-For the past month or so, I have been researching ways we can organize our projects in a way where anyone can work on anything at any given moment. This led me down a few roads but I eventually wound up deciding on a centralized repository (Core) that is built from sub-modular repositories or feature branches depending on the project size. Something like UFLIP would use the submodules, while something like the task tracker would only need feature branches. This will help us scale up our teams, reduce merge conflicts, versioning our apps, etc. 
-
-
 
 ## Github core repository basic overview
 
