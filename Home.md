@@ -55,3 +55,66 @@ gitGraph
     checkout release
     merge main tag: "release v3.0.1"
 ```
+
+
+## Github submodule repositories basic overview
+
+```mermaid
+
+gitGraph
+  commit
+  branch staging
+  branch development
+  branch bugFix
+  branch feature1
+
+  checkout feature1
+  commit
+  commit
+  commit
+
+  checkout development
+  merge feature1
+
+  checkout staging
+  merge development
+
+  checkout main
+  merge staging tag: "trigger a rebuild in the development branch of core"
+
+  branch feature2
+  checkout feature2
+  commit tag: "introduced bug"
+  commit
+
+  checkout development
+  merge feature2
+
+  checkout staging
+  merge development tag: "found a bug"
+
+  checkout main
+  branch feature3
+  checkout feature3
+  commit
+  commit
+
+  checkout bugFix
+  merge staging
+  commit tag: "fixed the bug"
+
+  checkout development
+  merge bugFix tag: "merge bug fix"
+
+  checkout feature3
+  commit
+
+  checkout development
+  merge feature3
+
+  checkout staging
+  merge development
+
+  checkout main
+  merge staging tag: "trigger a rebuild in core"
+```
