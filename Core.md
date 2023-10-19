@@ -18,72 +18,58 @@ Here's a breakdown of the core branches and their roles:
 ### Branch graph
 
 ```mermaid
+
 gitGraph
-  commit
-  branch release
-  branch staging
-  branch development
-  branch hotfix
-  branch submodule-a
+    branch buyer-app-repo
+    branch flipper-app-repo
+    branch admin-app-repo
 
-  checkout submodule-a
-  commit
-  commit
-  commit
+    checkout main
+    commit tag: "initializing repo"
+    branch release
+    branch staging
+    branch development
 
-  checkout development
-  merge submodule-a
+    checkout buyer-app-repo
+    commit tag: "initial commit to main branch" id: "buyer-init"
 
-  checkout staging
-  merge development
+    checkout development
+    merge buyer-app-repo tag:"rebuild"
 
-  checkout release
-  merge staging
-  commit tag: "preparing for release"
+    checkout flipper-app-repo
+    commit tag: "commit"
+    checkout development
+    merge flipper-app-repo tag:"rebuild"
 
-  checkout main
-  merge release tag: "trigger a rebuild"
+    checkout admin-app-repo
+    commit tag: "commit"
+    checkout development
+    merge admin-app-repo tag:"rebuild"
 
-  branch submodule-b
-  checkout submodule-b
-  commit tag: "introduced bug"
-  commit
+    checkout staging
+    merge development tag: "testing before release"
 
-  checkout development
-  merge submodule-b
+    checkout main
+    merge staging tag: "ready for release"
 
-  checkout staging
-  merge development tag: "found a bug"
+    checkout release
+    merge main tag: "release v3.0.0"
 
-  checkout main
-  branch submodule-c
-  checkout submodule-c
-  commit
-  commit
 
-  checkout hotfix
-  merge staging
-  commit tag: "fixed the bug"
+    checkout buyer-app-repo
+    commit tag: "new feature ready for release"
 
-  checkout development
-  merge hotfix tag: "merge bug fix"
+    checkout development
+    merge buyer-app-repo tag: "rebuild"
 
-  checkout submodule-c
-  commit
+    checkout staging
+    merge development tag: "testing before release"
 
-  checkout development
-  merge submodule-c
+    checkout main
+    merge staging tag: "ready for release"
 
-  checkout staging
-  merge development
-
-  checkout release
-  merge staging
-  commit tag: "preparing for release"
-
-  checkout main
-  merge release tag: "trigger a rebuild"
-
+    checkout release
+    merge main tag: "release v3.0.1"
 ```
 
 ### Core Repository Workflow

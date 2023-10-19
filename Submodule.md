@@ -72,7 +72,7 @@ gitGraph
   merge development
 
   checkout main
-  merge staging tag: "trigger a rebase"
+  merge staging tag: "trigger a rebuild in the development branch of core"
 
   branch feature2
   checkout feature2
@@ -108,7 +108,7 @@ gitGraph
   merge development
 
   checkout main
-  merge staging tag: "trigger a rebase"
+  merge staging tag: "trigger a rebuild in core"
 
 ```
 
