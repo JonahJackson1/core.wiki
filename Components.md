@@ -2,7 +2,9 @@
 
 gitGraph
   commit tag: "initial commit"
-  branch release
+  branch "release/v1.0.0"
+  branch "release/v1.0.1"
+  branch "hotfix/layout-background-xs"
   branch staging
   branch development
   branch "component/layout"
@@ -51,8 +53,20 @@ gitGraph
   checkout main
   merge staging
 
-  checkout release
+  checkout "release/v1.0.0"
   merge main tag: "v1.0.0"
+
+
+  checkout "hotfix/layout-background-xs"
+  merge main
+  commit
+  
+  checkout main
+  merge "hotfix/layout-background-xs"
+  
+
+  checkout "release/v1.0.1"
+  merge main tag: "v1.0.1"
   
 ```
 
