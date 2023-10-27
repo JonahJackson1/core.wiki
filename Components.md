@@ -1,69 +1,59 @@
 ```mermaid
 
 gitGraph
-  commit
+  commit tag: "initial commit"
   branch release
   branch staging
   branch development
-  branch hotfix
-  branch bugFix
-  branch component1
+  branch "component/layout"
 
-  checkout component1
-  commit
+  checkout "component/layout"
   commit
   commit
 
   checkout development
-  merge component1
+  merge "component/layout"
+
+  branch "component/navigation"
+  commit
+  commit
+  commit tag: "bug"
+
+  checkout development
+  merge "component/navigation"
+
+
+  branch "component/body"
+  checkout "component/body"
+  commit
+  commit
+
+  checkout development
+  branch "bugFix/navigation"
+  checkout "bugFix/navigation"
+  commit
+  commit
+  
+  checkout development
+  merge "bugFix/navigation"
+
+  checkout "component/body"
+  merge development
+  commit
+
+
+  checkout development
+  merge "component/body"
 
   checkout staging
-  merge development tag: "undergoing testing"
+  merge development
 
   checkout main
-  merge staging tag: "ready for new release"
+  merge staging
 
   checkout release
   merge main tag: "v1.0.0"
-
-  branch component2
-  checkout component2
-  commit tag: "introduced bug"
-  commit
-
-  checkout development
-  merge component2
-
-  checkout staging
-  merge development tag: "found a bug"
-
-  checkout main
-  branch component3
-  checkout component3
-  commit
-  commit
-
-  checkout bugFix
-  merge staging
-  commit tag: "fixed the bug"
-
-  checkout development
-  merge bugFix tag: "merge bug fix"
-
-  checkout component3
-  commit
-
-  checkout development
-  merge component3
-
-  checkout staging
-  merge development tag: "testing"
-
-  checkout main
-  merge staging tag: "ready for release"
-
-  checkout release
-  merge main tag: "v1.1.0"
+  
 ```
 
 ### Initializing a feature / component
@@ -96,3 +86,28 @@ gitGraph
 ## Storybook JS
 
 https://storybook.js.org/
+
+
+| Task                                              | Command                                                    |
+|---------------------------------------------------|------------------------------------------------------------|
+| Clone a repository                                | `git clone <repository-url>`                               |
+| Fetch all branches from a repository              | `git fetch origin`                                         |
+| Switch to a specific branch                       | `git checkout <branch-name>`                               |
+| Create and switch to a new branch                 | `git checkout -b <new-branch-name>`                        |
+| View changes in your working directory            | `git status`                                               |
+| Add all changes to staging area                   | `git add .`                                                |
+| Commit changes                                    | `git commit -m "Your commit message"`                      |
+| Push commits to a branch                          | `git push origin <branch-name>`                            |
+| Pull latest changes from a branch                 | `git pull origin <branch-name>`                            |
+| Merge another branch into current branch          | `git merge <other-branch-name>`                            |
+| View commit history                               | `git log`                                                  |
+| Sync local branch with remote branch              | `git pull --rebase origin <branch-name>`                   |
+| Pull from another branch                          | `git pull origin <other-branch-name>:<current-branch-name>`|
+| Delete a local branch                             | `git branch -d <branch-name>`                              |
+| Delete a remote branch                            | `git push origin --delete <branch-name>`                   |
+| Create a new tag                                  | `git tag <tag-name>`                                       |
+| Push a specific tag to remote                     | `git push origin <tag-name>`                               |
+| Push all tags to remote                           | `git push origin --tags`                                   |
+| View all tags                                     | `git tag`                                                  |
+| Delete a local tag                                | `git tag -d <tag-name>`                                    |
+| Delete a remote tag                               | `git push --delete origin <tag-name>`   
